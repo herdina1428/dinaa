@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth or Dare 2026</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #f0f2f5; padding: 50px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        h1 { color: #333; }
+        .display-box { min-height: 100px; margin: 20px 0; padding: 15px; border: 2px dashed #ccc; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #555; }
+        .btn-group { display: flex; gap: 10px; justify-content: center; }
+        button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .btn-truth { background-color: #4CAF50; color: white; }
+        .btn-dare { background-color: #f44336; color: white; }
+        button:hover { opacity: 0.8; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Truth or Dare</h1>
+    <p>Pilih salah satu untuk memulai!</p>
+    
+    <div id="display" class="display-box">Pertanyaan atau tantangan akan muncul di sini...</div>
+
+    <div class="btn-group">
+        <button class="btn-truth" onclick="getTruth()">Truth (Jujur)</button>
+        <button class="btn-dare" onclick="getDare()">Dare (Tantangan)</button>
+    </div>
+</div>
+
+<script>
+    const truths = [
+        "Apa rahasia terbesar yang kamu sembunyikan?",
+        "Siapa orang yang terakhir kamu stalk di Instagram?",
+        "Apa hal paling memalukan yang pernah kamu lakukan di depan umum?",
+        "Pernahkah kamu berbohong kepada teman di ruangan ini?"
+    ];
+
+    const dares = [
+        "Lakukan dance TikTok selama 30 detik tanpa musik.",
+        "Kirim pesan 'Halo' ke mantan atau gebetanmu.",
+        "Tunjukkan riwayat pencarian Google terakhirmu.",
+        "Bicara dengan aksen asing sampai giliranmu berikutnya."
+    ];
+
+    function getTruth() {
+        const randomTruth = truths[Math.floor(Math.random() * truths.length)];
+        document.getElementById('display').innerText = randomTruth;
+        document.getElementById('display').style.color = "#4CAF50";
+    }
+
+    function getDare() {
+        const randomDare = dares[Math.floor(Math.random() * dares.length)];
+        document.getElementById('display').innerText = randomDare;
+        document.getElementById('display').style.color = "#f44336";
+    }
+</script>
+
+</body>
+</html>
